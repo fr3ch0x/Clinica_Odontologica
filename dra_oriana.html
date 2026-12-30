@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Oriana Canelones — Odontología Estética y Salud Dental | Guacara</title>
+  <meta name="description" content="Clínica odontológica de la Dra. Oriana Canelones en Av. Nueva Valencia, Guacara, Carabobo. Estética dental, ortodoncia, prevención e implantes. Agenda por WhatsApp." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#faf9f6',
+            tealbrand: '#0f766e',
+            tealdark: '#0b5650',
+            goldsoft: '#c6a769',
+            ink: '#162122',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #162122;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+    }
+
+    .luxury-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(198, 167, 105, 0.65);
+      box-shadow: 0 20px 40px -22px rgba(15, 118, 110, 0.28);
+    }
+
+    .hero-pattern {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(198, 167, 105, 0.18), transparent 40%),
+        radial-gradient(circle at 12% 75%, rgba(15, 118, 110, 0.11), transparent 45%),
+        linear-gradient(180deg, #faf9f6 0%, #f3f0e8 100%);
+    }
+
+    /* Smooth accordion transition */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer > div {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealbrand selection:text-white">
+
+  <!-- Toast feedback -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-ink text-ivory px-4 py-2.5 rounded-full shadow-xl border border-goldsoft/40 flex items-center gap-2 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-goldsoft"></span>
+      <span id="toast-text">Tratamiento seleccionado</span>
+    </div>
+  </div>
+
+  <!-- 1) Fixed Navbar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-tealbrand text-ivory flex items-center justify-center shadow-sm border border-goldsoft/50">
+          <svg class="w-5 h-5 text-goldsoft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3c-3.5 0-6.5 2.4-6.5 6 0 2.7 1.1 4.9 2.1 7.6.7 1.9 1.2 3.4 2.3 3.4 1.1 0 1.3-2.5 2.1-2.5s1 2.5 2.1 2.5c1.1 0 1.6-1.5 2.3-3.4 1-2.7 2.1-4.9 2.1-7.6 0-3.6-3-6-6.5-6Z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink block">Dra. Oriana Canelones</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-tealbrand font-semibold">Odontología · Guacara</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+        <a href="#tratamientos" class="hover:text-tealbrand transition-colors">Tratamientos</a>
+        <a href="#confianza" class="hover:text-tealbrand transition-colors">Tecnología</a>
+        <a href="#testimonios" class="hover:text-tealbrand transition-colors">Testimonios</a>
+        <a href="#faq" class="hover:text-tealbrand transition-colors">FAQ</a>
+        <a href="#ubicacion" class="hover:text-tealbrand transition-colors">Ubicación</a>
+      </nav>
+
+      <button
+        type="button"
+        data-open-booking
+        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-tealbrand hover:bg-tealdark text-ivory text-xs sm:text-sm font-semibold shadow-md shadow-tealbrand/20 transition-all active:scale-95"
+      >
+        <span>Agendar Cita</span>
+        <svg class="w-4 h-4 text-goldsoft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2) Hero Section -->
+  <section id="inicio" class="hero-pattern border-b border-tealbrand/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-goldsoft/50 text-xs font-semibold text-tealbrand mb-6 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-goldsoft"></span>
+            Av. Nueva Valencia, Guacara · Atención personalizada
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-ink leading-[1.03] tracking-tight mb-5">
+            Estética dental de precisión con <span class="text-tealbrand italic font-normal">calidez humana</span>
+          </h1>
+
+          <p class="text-ink/75 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Diseñamos sonrisas naturales, armónicas y saludables con protocolos mínimamente invasivos, diagnóstico digital y acompañamiento cercano en cada consulta.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10">
+            <button
+              type="button"
+              data-open-booking
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-tealbrand hover:bg-tealdark text-ivory font-semibold text-sm shadow-lg shadow-tealbrand/20 transition-all active:scale-95"
+            >
+              Agendar Cita por WhatsApp
+            </button>
+            <a
+              href="#tratamientos"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-ivory text-ink border border-tealbrand/20 font-semibold text-sm transition-all"
+            >
+              Explorar tratamientos
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-ink/70 font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-goldsoft">★</span> Evaluación diagnóstica clara
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-goldsoft">✦</span> Bioseguridad certificada
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-goldsoft">◆</span> 0424-4261465
+            </span>
+          </div>
+        </div>
+
+        <!-- Editorial Clinic Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <div class="absolute -inset-3 rounded-[2rem] border border-goldsoft/35 pointer-events-none"></div>
+            <div class="relative rounded-3xl overflow-hidden bg-white shadow-xl border border-tealbrand/10">
+              <div class="aspect-[4/4.3] overflow-hidden bg-stone-100">
+                <img
+                  src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+                  alt="Sonrisa estética y consulta odontológica moderna"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x860/f3f0e8/0f766e?text=Dra.+Oriana+Canelones'"
+                />
+              </div>
+              <div class="p-6 bg-white">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-goldsoft font-bold">Consulta privada</p>
+                    <p class="font-serif text-2xl text-ink font-semibold mt-0.5">Diseño &amp; Salud Dental</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-tealbrand/10 text-tealbrand text-xs font-semibold">Citas Lun–Sáb</span>
+                </div>
+                <p class="text-sm text-ink/70 mt-3 leading-relaxed">
+                  Planes de tratamiento transparentes, sin prisas y adaptados a tu estética facial.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Treatments Selector & Cards -->
+  <section id="tratamientos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-22">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-goldsoft font-bold mb-2">Especialidades</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Tratamientos a tu medida</h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="treatment-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" data-filter="Todos" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand text-ivory transition-all">Todos</button>
+        <button type="button" data-filter="Estética" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-ink/80 border border-tealbrand/15 hover:border-tealbrand transition-all">Estética</button>
+        <button type="button" data-filter="Ortodoncia" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-ink/80 border border-tealbrand/15 hover:border-tealbrand transition-all">Ortodoncia</button>
+        <button type="button" data-filter="Prevención" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-ink/80 border border-tealbrand/15 hover:border-tealbrand transition-all">Prevención</button>
+        <button type="button" data-filter="Implantes" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-ink/80 border border-tealbrand/15 hover:border-tealbrand transition-all">Implantes</button>
+      </div>
+    </div>
+
+    <div id="treatments-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 4) Trust & Technology -->
+  <section id="confianza" class="bg-ink text-ivory py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs uppercase tracking-[0.22em] text-goldsoft font-bold mb-2">Estándar clínico</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight mb-4">
+            Tecnología y confianza en cada detalle
+          </h2>
+          <p class="text-ivory/75 text-sm sm:text-base leading-relaxed mb-6">
+            Combinamos fotografía clínica, escaneo diagnóstico y materiales de alta translucidez para lograr resultados duraderos y naturales.
+          </p>
+          <button
+            type="button"
+            data-open-booking
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-goldsoft text-ink font-semibold text-sm hover:brightness-105 transition-all"
+          >
+            Solicitar valoración
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+            <p class="font-serif text-2xl text-goldsoft mb-1.5">01 · Diagnóstico Digital</p>
+            <p class="text-sm text-ivory/75 leading-relaxed">Evaluación visual y fotográfica para explicarte tu plan con total claridad antes de iniciar.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+            <p class="font-serif text-2xl text-goldsoft mb-1.5">02 · Esterilización Hospitalaria</p>
+            <p class="text-sm text-ivory/75 leading-relaxed">Instrumental empacado y esterilizado bajo protocolos estrictos de bioseguridad.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+            <p class="font-serif text-2xl text-goldsoft mb-1.5">03 · Resinas &amp; Cerámica</p>
+            <p class="text-sm text-ivory/75 leading-relaxed">Materiales estéticos seleccionados por su resistencia, brillo natural y compatibilidad.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+            <p class="font-serif text-2xl text-goldsoft mb-1.5">04 · Seguimiento Cercano</p>
+            <p class="text-sm text-ivory/75 leading-relaxed">Acompañamiento postconsulta por WhatsApp para resolver dudas y cuidar tu inversión.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Testimonials -->
+  <section id="testimonios" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <p class="text-xs uppercase tracking-[0.22em] text-goldsoft font-bold mb-2">Pacientes</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Experiencias reales</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <blockquote class="luxury-card rounded-2xl p-6">
+        <div class="text-goldsoft text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-ink/80 leading-relaxed mb-4">“Me hice diseño de sonrisa en resina y el resultado quedó súper natural. La Dra. Oriana explica cada paso con mucha paciencia.”</p>
+        <footer class="text-xs font-semibold text-tealbrand">Valeria G. · Estética dental</footer>
+      </blockquote>
+
+      <blockquote class="luxury-card rounded-2xl p-6">
+        <div class="text-goldsoft text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-ink/80 leading-relaxed mb-4">“Puntualidad, cero dolor en la limpieza y un consultorio impecable en Guacara. Volví para control semestral sin pensarlo.”</p>
+        <footer class="text-xs font-semibold text-tealbrand">Alejandro R. · Prevención</footer>
+      </blockquote>
+
+      <blockquote class="luxury-card rounded-2xl p-6">
+        <div class="text-goldsoft text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-ink/80 leading-relaxed mb-4">“Desde la primera consulta me dieron un presupuesto orientativo claro y opciones de planificación. Excelente trato humano.”</p>
+        <footer class="text-xs font-semibold text-tealbrand">Mariana C. · Ortodoncia</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 6) Short FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="mb-8">
+      <p class="text-xs uppercase tracking-[0.22em] text-goldsoft font-bold mb-2">Preguntas frecuentes</p>
+      <h2 class="font-serif text-4xl font-semibold text-ink">Todo lo que necesitas saber</h2>
+    </div>
+
+    <div class="space-y-3" id="faq-list">
+      <article class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="true">
+        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+          <span>¿Los precios publicados son definitivos?</span>
+          <svg class="faq-chevron w-5 h-5 text-tealbrand shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p class="px-6 pb-5 text-sm text-ink/75 leading-relaxed">
+              Son rangos orientativos para que planifiques tu visita. El presupuesto exacto se confirma tras la evaluación clínica según el estado de tus piezas y materiales requeridos.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="false">
+        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+          <span>¿Cómo reservo mi cita con anticipación?</span>
+          <svg class="faq-chevron w-5 h-5 text-tealbrand shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p class="px-6 pb-5 text-sm text-ink/75 leading-relaxed">
+              Haz clic en <strong>Agendar Cita</strong>, selecciona el tratamiento y tu franja preferida, y se abrirá un mensaje listo para enviar al WhatsApp 0424-4261465.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="false">
+        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+          <span>¿Atienden emergencias dentales?</span>
+          <svg class="faq-chevron w-5 h-5 text-tealbrand shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p class="px-6 pb-5 text-sm text-ink/75 leading-relaxed">
+              Sí, priorizamos molestias agudas, fracturas o desprendimientos según disponibilidad diaria. Escríbenos directamente por WhatsApp indicando el motivo.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7) Location & Contact -->
+  <section id="ubicacion" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <div class="rounded-3xl bg-white border border-tealbrand/15 p-6 sm:p-10 shadow-sm grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7">
+        <p class="text-xs uppercase tracking-[0.22em] text-goldsoft font-bold mb-2">Consultorio</p>
+        <h2 class="font-serif text-4xl font-semibold text-ink mb-4">Av. Nueva Valencia, Guacara</h2>
+        <ul class="space-y-3 text-sm text-ink/80">
+          <li><strong class="text-ink">Dirección:</strong> Av. Nueva Valencia, Guacara, Carabobo, Venezuela.</li>
+          <li><strong class="text-ink">Teléfono / WhatsApp:</strong> <a href="https://wa.me/584244261465" target="_blank" rel="noopener" class="text-tealbrand font-semibold hover:underline">0424-4261465</a></li>
+          <li><strong class="text-ink">Horario referencial:</strong> Lunes a Sábado · Previa cita.</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5 bg-ivory rounded-2xl p-6 border border-goldsoft/35 text-center">
+        <p class="font-serif text-2xl text-ink font-semibold mb-2">¿Listo para tu consulta?</p>
+        <p class="text-sm text-ink/70 mb-5">Envía tu solicitud en 30 segundos y coordina horario directo con recepción.</p>
+        <button
+          type="button"
+          data-open-booking
+          class="w-full py-3 rounded-full bg-tealbrand hover:bg-tealdark text-ivory font-semibold text-sm transition-all"
+        >
+          Abrir agendador de cita
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-tealbrand/10 py-8 text-center text-xs text-ink/60">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p><strong class="text-ink">Dra. Oriana Canelones</strong> · Av. Nueva Valencia, Guacara, Carabobo</p>
+      <p>WhatsApp: <a href="https://wa.me/584244261465" target="_blank" rel="noopener" class="text-tealbrand font-medium hover:underline">0424-4261465</a></p>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Drawer / Modal -->
+  <div id="booking-backdrop" class="fixed inset-0 bg-ink/55 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside
+    id="booking-drawer"
+    aria-label="Agendar Cita"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory border-l border-tealbrand/15 z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+  >
+    <div class="p-6 border-b border-tealbrand/10 flex items-center justify-between bg-white">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-goldsoft font-bold">WhatsApp directo</p>
+        <h3 class="font-serif text-3xl text-ink font-semibold leading-none mt-1">Agendar Cita</h3>
+      </div>
+      <button id="close-booking-btn" type="button" aria-label="Cerrar agendador" class="w-9 h-9 rounded-full border border-tealbrand/20 flex items-center justify-center text-ink hover:bg-ivory">
+        ✕
+      </button>
+    </div>
+
+    <form id="booking-form" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5">Nombre completo</label>
+        <input id="patient-name" type="text" required placeholder="Ej. Sofía Mendoza" class="w-full px-4 py-2.5 rounded-xl bg-white border border-tealbrand/20 text-sm text-ink focus:outline-none focus:border-tealbrand" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5">Tratamiento de interés</label>
+        <select id="patient-treatment" class="w-full px-4 py-2.5 rounded-xl bg-white border border-tealbrand/20 text-sm text-ink focus:outline-none focus:border-tealbrand">
+          <option value="Evaluación y diagnóstico integral">Evaluación y diagnóstico integral</option>
+          <option value="Diseño de sonrisa / Carillas estéticas">Diseño de sonrisa / Carillas estéticas</option>
+          <option value="Aclaramiento dental profesional">Aclaramiento dental profesional</option>
+          <option value="Ortodoncia y alineación">Ortodoncia y alineación</option>
+          <option value="Limpieza ultrasónica y profilaxis">Limpieza ultrasónica y profilaxis</option>
+          <option value="Implante dental y rehabilitación">Implante dental y rehabilitación</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5">Día preferido</label>
+          <input id="patient-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-tealbrand/20 text-sm text-ink focus:outline-none focus:border-tealbrand" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5">Franja</label>
+          <select id="patient-slot" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-tealbrand/20 text-sm text-ink focus:outline-none focus:border-tealbrand">
+            <option value="Mañana">Mañana</option>
+            <option value="Tarde">Tarde</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5">Motivo o comentario (opcional)</label>
+        <textarea id="patient-notes" rows="3" placeholder="Sensibilidad, control, consulta estética..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-tealbrand/20 text-sm text-ink focus:outline-none focus:border-tealbrand"></textarea>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-goldsoft/40 p-4 text-xs text-ink/75 space-y-1">
+        <p class="font-semibold text-tealbrand">Vista previa del mensaje</p>
+        <p id="booking-preview" class="whitespace-pre-line text-ink/80 mt-1"></p>
+      </div>
+    </form>
+
+    <div class="p-5 border-t border-tealbrand/10 bg-white">
+      <button
+        id="submit-booking-btn"
+        type="button"
+        class="w-full py-3.5 rounded-full bg-tealbrand hover:bg-tealdark text-ivory font-semibold text-sm shadow-lg shadow-tealbrand/20 transition-all active:scale-[0.99]"
+      >
+        Enviar solicitud por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const TREATMENTS = [
+      {
+        name: 'Diseño de sonrisa en resina',
+        category: 'Estética',
+        duration: '90–120 min',
+        range: '$180 – $380 ref.',
+        desc: 'Armonización de forma, borde y color respetando la naturalidad de tu rostro.',
+        img: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Aclaramiento dental clínico',
+        category: 'Estética',
+        duration: '60 min',
+        range: '$110 – $170 ref.',
+        desc: 'Protocolo con agentes desensibilizantes para aclarar tonos de forma segura.',
+        img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Ortodoncia y alineación',
+        category: 'Ortodoncia',
+        duration: 'Control mensual',
+        range: 'Plan desde $80/mes ref.',
+        desc: 'Corrección funcional y estética de mordida con seguimiento odontológico continuo.',
+        img: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Limpieza ultrasónica y profilaxis',
+        category: 'Prevención',
+        duration: '45 min',
+        range: '$45 – $70 ref.',
+        desc: 'Remoción de cálculo, pulido y evaluación periodontal preventiva.',
+        img: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Evaluación y diagnóstico 360°',
+        category: 'Prevención',
+        duration: '30–40 min',
+        range: '$25 – $40 ref.',
+        desc: 'Revisión integral, registro fotográfico y plan de tratamiento por etapas.',
+        img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Implante dental y corona',
+        category: 'Implantes',
+        duration: 'Por fases',
+        range: '$650 – $1,100 ref.',
+        desc: 'Reposición fija con estética gingival y estabilidad masticatoria a largo plazo.',
+        img: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let activeFilter = 'Todos';
+
+    const gridEl = document.getElementById('treatments-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const drawer = document.getElementById('booking-drawer');
+    const backdrop = document.getElementById('booking-backdrop');
+    const openTriggers = document.querySelectorAll('[data-open-booking]');
+    const closeBtn = document.getElementById('close-booking-btn');
+    const treatmentSelect = document.getElementById('patient-treatment');
+    const nameInput = document.getElementById('patient-name');
+    const dateInput = document.getElementById('patient-date');
+    const slotInput = document.getElementById('patient-slot');
+    const notesInput = document.getElementById('patient-notes');
+    const previewEl = document.getElementById('booking-preview');
+    const submitBtn = document.getElementById('submit-booking-btn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+
+    function renderTreatments() {
+      const items = activeFilter === 'Todos'
+        ? TREATMENTS
+        : TREATMENTS.filter(t => t.category === activeFilter);
+
+      gridEl.innerHTML = items.map(item => `
+        <article class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[16/10] bg-stone-100 overflow-hidden">
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              class="w-full h-full object-cover"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/700x440/f3f0e8/0f766e?text=${encodeURIComponent(item.name)}'"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-tealbrand font-bold">${item.category}</span>
+              <span class="text-xs text-ink/60 font-medium">${item.duration}</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink leading-snug mb-2">${item.name}</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4 flex-1">${item.desc}</p>
+            <div class="pt-4 border-t border-tealbrand/10 flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-ink">${item.range}</span>
+              <button
+                type="button"
+                onclick="selectTreatmentAndOpen('${item.name.replace(/'/g, "\\'")}')"
+                class="px-4 py-2 rounded-full bg-ivory hover:bg-tealbrand text-tealbrand hover:text-ivory border border-tealbrand/25 text-xs font-semibold transition-all"
+              >
+                Agendar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function buildWhatsAppMessage() {
+      const name = nameInput.value.trim() || 'Paciente';
+      const treatment = treatmentSelect.value;
+      const date = dateInput.value || 'Por confirmar';
+      const slot = slotInput.value;
+      const notes = notesInput.value.trim();
+
+      return [
+        'Hola Dra. Oriana Canelones, quisiera solicitar una cita:',
+        `• Nombre: ${name}`,
+        `• Tratamiento: ${treatment}`,
+        `• Preferencia: ${date} (${slot})`,
+        notes ? `• Nota: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function updatePreview() {
+      previewEl.textContent = buildWhatsAppMessage();
+    }
+
+    function openDrawer() {
+      updatePreview();
+      drawer.classList.remove('translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    function selectTreatmentAndOpen(name) {
+      const matching = Array.from(treatmentSelect.options).find(opt =>
+        opt.value.toLowerCase().includes(name.split(' ')[0].toLowerCase())
+      );
+      if (matching) {
+        treatmentSelect.value = matching.value;
+      } else {
+        const customOpt = new Option(name, name, true, true);
+        treatmentSelect.add(customOpt);
+      }
+      showToast(`Seleccionado: ${name}`);
+      openDrawer();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-ink/80 border border-tealbrand/15 hover:border-tealbrand transition-all';
+        });
+        btn.className = 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand text-ivory transition-all';
+        renderTreatments();
+      });
+    });
+
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+      });
+    });
+
+    openTriggers.forEach(el => el.addEventListener('click', openDrawer));
+    closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    [nameInput, treatmentSelect, dateInput, slotInput, notesInput].forEach(el => {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const msg = buildWhatsAppMessage();
+      const url = `https://wa.me/584244261465?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    renderTreatments();
+    updatePreview();
+  </script>
+</body>
+</html>
